@@ -1,0 +1,27 @@
+/* Mise en page finale : le spectacle reste centré sur toutes les tailles d'écran. */
+html,body{min-height:100%;margin:0}
+body{overflow-x:hidden}
+body>main{width:min(100% - 24px,1440px)!important;margin-inline:auto!important}
+#p33App{padding-inline:0!important}
+#p33App .p33wrap{width:min(100%,1180px)!important;margin-inline:auto!important;padding-inline:clamp(12px,3vw,30px)!important}
+#p33App .p33top,#p33App .p33hero,#p33App .p33grid,#p33App .p33stage,#p33App .p40nav{width:100%;margin-inline:auto}
+#p33App .p33grid{align-items:start;justify-items:stretch}
+#p33App .p33panel{min-width:0;overflow-wrap:anywhere}
+#p33App .p33row{justify-content:center}
+#p33App .p33row>button,#p33App .p33row>a{max-width:100%}
+#p33App .p40modes,#p33App .p33modes{width:100%;max-width:1120px;margin-inline:auto}
+#p33App .p33mode{min-width:0}
+#p33App .p33stage{justify-items:center;text-align:center}
+#p33App .p33stage>*{max-width:100%}
+#p33App .p33answer,#p33App .p33order{margin-inline:auto}
+#p33App .p33cats{width:100%;margin-inline:auto}
+#p33App .p33cats button{min-width:0;overflow-wrap:anywhere}
+#p33App .p46wheelStage{margin-inline:auto!important}
+body:not(.home18) #panel18,body:not(.home18) #regiePro{margin-inline:auto!important}
+@media(max-width:700px){
+ body>main{width:min(100% - 12px,1440px)!important}
+ #p33App .p33wrap{padding-inline:8px!important}
+ #p33App .p33grid{grid-template-columns:1fr!important}
+ #p33App .p40modes,#p33App .p33modes{grid-template-columns:1fr!important}
+ #p33App .p33row>button,#p33App .p33row>a{flex:1 1 180px}
+}

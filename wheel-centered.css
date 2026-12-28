@@ -1,0 +1,48 @@
+/* Roue centrée : une seule colonne, sans décalage du panneau de résultat. */
+#p33App .p46wheelStage{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,920px)!important;
+  margin:18px auto!important;
+  gap:16px!important;
+  overflow:visible!important;
+}
+#p33App .p46wheelFrame{
+  flex:0 0 auto!important;
+  width:min(78vw,640px)!important;
+  max-width:640px!important;
+  margin:0 auto!important;
+}
+#p33App .p46wheelControls{
+  width:min(100%,640px)!important;
+  margin:0 auto!important;
+  justify-items:center!important;
+  text-align:center!important;
+}
+#p33App .p46wheelControls>*{max-width:100%;margin-inline:auto}
+html body #panel18 .wheelLayout2212{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:18px!important;
+  width:100%!important;
+  max-width:1000px!important;
+  margin-inline:auto!important;
+}
+html body #panel18 #wheelFrame182{
+  width:min(82vw,650px)!important;
+  max-width:650px!important;
+  margin:0 auto!important;
+}
+html body #panel18 .wheelSide2212{
+  width:min(100%,650px)!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+@media(max-width:700px){
+  #p33App .p46wheelFrame{width:min(88vw,520px)!important}
+  html body #panel18 #wheelFrame182{width:min(90vw,520px)!important}
+}

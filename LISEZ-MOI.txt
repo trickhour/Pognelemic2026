@@ -1,0 +1,9 @@
+POGNE LE MIC — VERSION PROPRE
+
+1. Décompressez ce dossier dans un nouvel emplacement.
+2. Double-cliquez sur DEMARRER-JEU.bat.
+3. Ouvrez http://localhost:8902/index.html?v=propre
+4. Si l'ancienne page apparaît, faites Ctrl+F5.
+
+Cette version contient les catégories cochables, la roue musicale, le décor disco,
+la musique d'ambiance et les effets télévisés. La voix est désactivée pour le moment.
