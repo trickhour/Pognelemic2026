@@ -20,7 +20,7 @@
     box.innerHTML='<div class="p48laserCurtain"></div><div class="p48sparkField">'+Array.from({length:18},()=>'<i></i>').join('')+'</div><div class="p48bumpericon p35bumpericon"><img alt=""></div><strong></strong><span></span>';
     box.querySelector('strong').textContent=fx.title||'';
     box.querySelector('span').textContent=fx.subtitle||'';
-    const img=box.querySelector('img');img.src=modeImage(fx.title);img.style.cssText='width:min(520px,58vw);height:min(360px,42vh);object-fit:contain;display:block;border-radius:24px;filter:drop-shadow(0 0 26px #ffd368)';
+    const img=box.querySelector('img');img.src=modeImage(fx.title);img.style.cssText='width:min(390px,62vw);height:min(390px,62vw);object-fit:cover;display:block;border-radius:50%;border:5px solid #ffe27a;box-shadow:0 0 0 8px #ff2aa844,0 0 35px #ffe27a,0 0 70px #ff2aa8;filter:saturate(1.18)';
     app.append(box);
     setTimeout(()=>{if(box.isConnected)box.remove();if(active===fx)active=null},Math.max(800,Number(fx.duration)||2600));
   };
