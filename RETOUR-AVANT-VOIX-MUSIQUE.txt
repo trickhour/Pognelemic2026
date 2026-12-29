@@ -1,0 +1,4 @@
+VERSION RESTAUREE — AVANT LES MODIFICATIONS DE VOIX ET DE MUSIQUE
+
+Cette version conserve le décor studio télé original et la roue musicale.
+Lancez DEMARRER-JEU.bat puis ouvrez http://localhost:8902/index.html
