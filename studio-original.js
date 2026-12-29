@@ -72,7 +72,9 @@
   const right=document.createElement('div');right.className='pmGlow right';
   document.body.prepend(rig,floor,left,right);
   const emoji=/\p{Extended_Pictographic}\uFE0F?/gu;
-  const clean=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);for(const n of nodes){const v=n.nodeValue;if(v&&emoji.test(v)){emoji.lastIndex=0;n.nodeValue=v.replace(emoji,'').replace(/  +/g,' ')}}};
+  // Les avatars d'équipe sont des pictogrammes choisis dans les <select>.
+  // Ne jamais nettoyer leur texte, sinon les options deviennent visuellement vides.
+  const clean=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);for(const n of nodes){if(n.parentElement?.closest('select[data-avatar]'))continue;const v=n.nodeValue;if(v&&emoji.test(v)){emoji.lastIndex=0;n.nodeValue=v.replace(emoji,'').replace(/  +/g,' ')}}};
   clean();
   new MutationObserver(clean).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
