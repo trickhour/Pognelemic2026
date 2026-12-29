@@ -38,7 +38,29 @@ const CHALLENGES=[
  {type:'word',label:'L’imitateur',mission:'Chante une chanson contenant le mot avec une imitation d’artiste.',seconds:30},
  {type:'word',label:'Tour du monde',mission:'Chante une chanson dans une autre langue avec une traduction du mot. L’animateur valide librement.',seconds:30},
  {type:'word',label:'En rafale',mission:'Trouve trois chansons différentes contenant le mot.',seconds:30},
- {type:'duel',label:'Duel des refrains',mission:'À tour de rôle, trouve une nouvelle chanson contenant le mot.',seconds:15}
+ {type:'duel',label:'Duel des refrains',mission:'À tour de rôle, trouve une nouvelle chanson contenant le mot.',seconds:15},
+ {type:'word',label:'Voix de robot',mission:'Chante une chanson contenant le mot avec une voix de robot.',seconds:30},
+ {type:'word',label:'Voix d’opéra',mission:'Chante le refrain comme un chanteur ou une chanteuse d’opéra.',seconds:30},
+ {type:'word',label:'À reculons',mission:'Commence par le refrain, puis poursuis avec une autre partie de la chanson.',seconds:30},
+ {type:'word',label:'Le public choisit',mission:'Une autre équipe choisit qui chante, mais pas la chanson.',seconds:30},
+ {type:'word',label:'Chanteur mystère',mission:'Le chanteur est choisi au hasard dans l’équipe avant le tirage.',seconds:30},
+ {type:'word',label:'Sans dire le titre',mission:'Fais deviner la chanson en la chantant sans jamais prononcer son titre.',seconds:30},
+ {type:'word',label:'Refrain partagé',mission:'Chaque membre de l’équipe chante une ligne différente du refrain.',seconds:30},
+ {type:'word',label:'Version accélérée',mission:'Chante le refrain comme si la chanson jouait deux fois plus vite.',seconds:30},
+ {type:'word',label:'Version ralentie',mission:'Chante le refrain au ralenti comme dans une scène dramatique.',seconds:30},
+ {type:'word',label:'Danse obligatoire',mission:'Ajoute un mouvement de danse pendant que tu chantes.',seconds:30},
+ {type:'word',label:'Chef d’orchestre',mission:'Une personne chante et une autre dirige avec des gestes exagérés.',seconds:30},
+ {type:'word',label:'Duo entre équipes',mission:'Choisis un joueur d’une autre équipe pour chanter avec toi.',seconds:30},
+ {type:'hum',label:'Bouche fermée',mission:'Fais deviner la chanson uniquement en fredonnant, sans paroles.',seconds:30},
+ {type:'hum',label:'Bande-annonce musicale',mission:'Fredonne la chanson comme si tu présentais un film spectaculaire.',seconds:30},
+ {type:'word',label:'Mot interdit',mission:'Chante la chanson contenant le mot sans utiliser le mot « amour ».',seconds:30},
+ {type:'word',label:'Chanson surprise',mission:'L’animateur choisit une chanson dans la catégorie; l’équipe doit la chanter.',seconds:30},
+ {type:'word',label:'Finale éclair',mission:'Trouve rapidement une chanson et chante immédiatement le refrain.',seconds:20},
+ {type:'duel',label:'Duel express',mission:'Chaque équipe a 15 secondes pour trouver une chanson différente contenant le mot.',seconds:15},
+ {type:'duel',label:'Duel des voix',mission:'Les équipes chantent le même mot dans deux chansons différentes.',seconds:20},
+ {type:'word',label:'Clin d’œil québécois',mission:'Choisis une chanson québécoise contenant le mot.',seconds:30},
+ {type:'word',label:'Classique immortel',mission:'Choisis une chanson connue de presque tout le monde contenant le mot.',seconds:30},
+ {type:'word',label:'Année surprise',mission:'Chante une chanson contenant le mot sans regarder l’année affichée.',seconds:30}
 ];
 const PARTY_MOMENTS=[
  {name:'Cri de ralliement',icon:'📣',mission:'Chaque équipe invente un cri de ralliement de trois secondes.',moment:true},
@@ -71,7 +93,7 @@ function draw(s,bank,archive=[],rng=Math.random,now=Date.now(),wheelCategory=nul
  else if(mode==='time'){const t=pick(['year','decade','order'],rng);challenge={type:t,label:t==='order'?'Ordre chronologique':t==='decade'?'Quelle décennie?':'Quelle année?',mission:t==='order'?'Classe les chansons de la plus ancienne à la plus récente.':t==='decade'?'Devine la décennie de sortie.':'Devine l’année exacte de sortie.',seconds:30}}
  else if(mode==='recognize')challenge={type:'recognition',label:'Reconnaissance musicale',mission:'L’animateur fait jouer un extrait, puis l’équipe donne son titre.',seconds:30};
  else if(mode==='duel')challenge={type:'duel',label:'Duel musical',mission:'Les équipes alternent : une nouvelle chanson avec le mot à chaque passage.',seconds:15};
- else if(mode==='wild'||mode==='jackpot')challenge={...pick(CHALLENGES,rng)};
+ else if(mode==='wild'||mode==='jackpot'||mode==='tournament')challenge={...pick(CHALLENGES,rng)};
  else if(mode==='together')challenge={...pick(FUN_CHALLENGES[s.ambiance]||FUN_CHALLENGES.festif,rng)}; 
  if(mode==='jackpot'&&challenge.type==='duel')challenge={...CHALLENGES[0]};
  let event=null;const elapsed=s.rounds+1-(s.lastSurprise||0);
