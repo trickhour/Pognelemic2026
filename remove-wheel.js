@@ -1,10 +1,13 @@
-/* Roue musicale réactivée — version classique du jeu. */
+/* Pogne le mic! — mode sans roue : le bouton PIGE TON MOT reste le tirage aléatoire. */
 (()=>{
-  const restore=()=>{
-    for(const el of document.querySelectorAll('#panel18,.wheelMain13'))el.style.setProperty('display','block','important');
-    for(const el of document.querySelectorAll('button,summary'))if(/roue des thèmes|roue musicale|faire tourner la roue|^roue$/i.test(el.textContent.trim())){el.style.removeProperty('display');el.hidden=false;}
+  const style=document.createElement('style');
+  style.textContent='#panel18,.wheelMain13{display:none!important}';
+  document.head.append(style);
+  const hideWheelChoice=()=>{
     const select=document.getElementById('drawMode236');
-    if(select&&!select.querySelector('option[value="wheel"]'))select.add(new Option('Roue musicale','wheel'));
+    if(select){select.value='cards'; const option=select.querySelector('option[value="wheel"]'); if(option)option.remove();}
+    document.querySelectorAll('button,summary').forEach(el=>{if(/roue des thèmes|roue musicale|faire tourner la roue|^roue$/i.test(el.textContent.trim()))el.style.display='none';});
   };
-  restore();setTimeout(restore,500);setTimeout(restore,1200);
+  hideWheelChoice();
+  new MutationObserver(hideWheelChoice).observe(document.body,{childList:true,subtree:true});
 })();
