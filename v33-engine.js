@@ -37,7 +37,7 @@ const CHALLENGES=[
  {type:'word',label:'Autre génération',mission:'Chante une chanson contenant le mot, mais d’une autre décennie que celle affichée.',seconds:30},
  {type:'word',label:'L’imitateur',mission:'Chante une chanson contenant le mot avec une imitation d’artiste.',seconds:30},
  {type:'word',label:'Tour du monde',mission:'Chante une chanson dans une autre langue avec une traduction du mot. L’animateur valide librement.',seconds:30},
- {type:'word',label:'En rafale',mission:'Trouve trois chansons différentes contenant le mot.',seconds:30},
+ {type:'rafale',label:'En rafale',mission:'Trouve trois chansons différentes contenant le mot.',seconds:30},
  {type:'duel',label:'Duel des refrains',mission:'À tour de rôle, trouve une nouvelle chanson contenant le mot.',seconds:15},
  {type:'word',label:'Voix de robot',mission:'Chante une chanson contenant le mot avec une voix de robot.',seconds:30},
  {type:'word',label:'Voix d’opéra',mission:'Chante le refrain comme un chanteur ou une chanteuse d’opéra.',seconds:30},
