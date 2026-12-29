@@ -4,9 +4,11 @@
     const t=String(title).toUpperCase();
     if(t.includes('DUEL'))return 'mode-images/duel.png';
     if(t.includes('JACKPOT'))return 'mode-images/jackpot.png';
-    if(t.includes('PARTY'))return 'mode-images/wild.png';
+    if(t.includes('DÉCHAÎN')||t.includes('DECHA'))return 'mode-images/wild.png';
     if(t.includes('TOURNOI'))return 'mode-images/tournament.png';
-    return 'mode-icons/instrument-mic.svg';
+    if(t.includes('SANS PRESSION')||t.includes('ENSEMBLE'))return 'mode-images/together.png';
+    if(t.includes('CLASSIQUE'))return 'mode-images/classic.png';
+    return 'mode-images/classic.png';
   };
   let active=null;
   const event=(app,fx)=>{
@@ -18,7 +20,7 @@
     box.innerHTML='<div class="p48laserCurtain"></div><div class="p48sparkField">'+Array.from({length:18},()=>'<i></i>').join('')+'</div><div class="p48bumpericon p35bumpericon"><img alt=""></div><strong></strong><span></span>';
     box.querySelector('strong').textContent=fx.title||'';
     box.querySelector('span').textContent=fx.subtitle||'';
-    const img=box.querySelector('img');img.src=modeImage(fx.title);img.style.cssText='width:260px;height:260px;object-fit:contain;display:block;filter:drop-shadow(0 0 26px #ffd368)';
+    const img=box.querySelector('img');img.src=modeImage(fx.title);img.style.cssText='width:min(520px,58vw);height:min(360px,42vh);object-fit:contain;display:block;border-radius:24px;filter:drop-shadow(0 0 26px #ffd368)';
     app.append(box);
     setTimeout(()=>{if(box.isConnected)box.remove();if(active===fx)active=null},Math.max(800,Number(fx.duration)||2600));
   };
