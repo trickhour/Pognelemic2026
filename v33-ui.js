@@ -1,6 +1,8 @@
 /* V33 interface — works in parallel with the existing classic game. */
 (function(){
 'use strict';
+// Retirer les mots courts (3 lettres ou moins) de la banque avant tout tirage.
+if(Array.isArray(window.POGNE33_DATA))window.POGNE33_DATA=window.POGNE33_DATA.filter(x=>{const w=String(x.word??'').trim();return [...w].filter(ch=>/\p{L}|\p{N}/u.test(ch)).length>3});
 const E=window.Pogne33,bank=window.POGNE33_DATA;
 if(!E||!Array.isArray(bank)||bank.length<1)return;
 const byId=new Map(bank.map(x=>[x.id,x]));
