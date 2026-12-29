@@ -6,13 +6,13 @@ const songKey=x=>norm(x.songs[0][0])+'|'+norm(x.songs[0][1]);
 const MODES={
  classic:{name:'Classique+',icon:'🎤',desc:'Trouve une chanson contenant le mot.',image:'stage.jpg'},
  time:{name:'Machine à remonter le temps',icon:'📻',desc:'Années, décennies et ordre chronologique.',image:'card-challenge.jpg'},
- duel:{name:'Duel musical',icon:'⚔️',desc:'Deux équipes, un mot, des chansons différentes.',image:'card-power.jpg'},
+ duel:{name:'Duel musical',icon:'⚔️',desc:'Les deux équipes chantent en même temps; l’animateur désigne la meilleure réponse.',image:'card-power.jpg'},
  jackpot:{name:'Grand jackpot',icon:'🏆',desc:'Réussis cinq défis consécutifs.',image:'card-jackpot.jpg'},
  wild:{name:'Party déchaîné',icon:'🪩',desc:'Défis imprévus, pouvoirs et surprises.',image:'card-surprise.jpg'},
  recognize:{name:'Reconnaissance musicale',icon:'🎧',desc:'Écoute un extrait avec ton animateur et devine.',image:'disco.jpg'},
- tournament:{name:'Tournoi des micros',icon:'🏟️',desc:'Qualifications, demi-finale et grande finale.',image:'stage-wow.jpg'},
+ tournament:{name:'Tournoi des micros',icon:'🏟️',desc:'Chaque joueur joue individuellement : qualifications, demi-finale et grande finale.',image:'stage-wow.jpg'},
  showtime:{name:'Soirée complète',icon:'✨',desc:'Six épreuves en rotation, surprises et grande finale.',image:'stage-wow.jpg'},
- together:{name:'Party sans pression',icon:'🎉',desc:'Tout le monde joue ensemble pour remplir la jauge de plaisir.',image:'stage-wow.jpg'}
+ together:{name:'Party sans pression',icon:'🎉',desc:'Aucune équipe et aucun défi : tout le monde chante ensemble.',image:'stage-wow.jpg'}
 };
 const SHOW_MODES=['classic','time','wild','recognize','duel','jackpot'];
 function showMode(s){return s.mode==='showtime'?SHOW_MODES[Math.floor(s.rounds/s.teams.length)%SHOW_MODES.length]:s.mode}
@@ -73,8 +73,8 @@ const PARTY_MOMENTS=[
 function pick(a,rng){return a[Math.min(a.length-1,Math.floor(rng()*a.length))]}
 function shuffle(a,rng){a=a.slice();for(let i=a.length-1;i;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function create(config={}){
- const names=(config.names||['Équipe 1','Équipe 2']).slice(0,10).map((n,i)=>String(n).trim().slice(0,50)||'Équipe '+(i+1));if(names.length<2)throw Error('Deux équipes minimum');
  const mode=MODES[config.mode]?config.mode:'classic';
+ const names=(mode==='together'?['Tout le monde']:(config.names||['Équipe 1','Équipe 2']).slice(0,10)).map((n,i)=>String(n).trim().slice(0,50)||'Équipe '+(i+1));if(names.length<2&&mode!=='together')throw Error('Deux équipes minimum');
  return {version:33,mode,teams:names.map((name,i)=>({name,avatar:String(config.avatars?.[i]||['🎤','⭐','🪩','🎸','🎧','🎹','🥁','🎷','🎺','🎵'][i]||'🎤'),color:String(config.colors?.[i]||['#ff68d4','#55dcff','#ffd166','#65efbd','#b99cff'][i%5]),score:0,success:0,fail:0,streak:0,best:0,cards:[],shield:0,gold:0,jackpot:0,sabotage:0,eliminated:false})),partyTheme:['classic','christmas','birthday','camping','eighties'].includes(config.partyTheme)?config.partyTheme:'classic',partyTitle:String(config.partyTitle||'').trim().slice(0,60),partySurprises:config.partySurprises!==false,lastSurprise:0,categories:config.categories||[],language:config.language||'all',goal:Math.max(0,Math.min(999,Number(config.goal)||0)),maxRounds:Math.max(5,Math.min(100,Number(config.maxRounds)||20)),finaleEnabled:mode==='together'?false:config.finaleEnabled!==false,avoidHistory:config.avoidHistory!==false,ambiance:['tranquille','festif','dechaine'].includes(config.ambiance)?config.ambiance:'festif',collective:mode==='together'?{success:0,target:Math.max(3,Math.ceil(Math.max(5,Math.min(100,Number(config.maxRounds)||20))*.65)),publicAward:null,publicAwards:{}}:null,active:0,round:null,phase:'ready',rounds:0,used:[],history:[],finale:false,finaleLeft:0,jackpotStreak:0,events:[],tournament:mode==='tournament'?{stage:'qualifications',stageRounds:0}:null,settings:{voice:config.voice!==false,sound:config.sound!==false,music:config.music!==false,aiJudge:config.aiJudge!==false,autoMic:config.autoMic!==false,autoValidate:!!config.autoValidate,autoShow:config.autoShow===true,musicVolume:Math.max(0,Math.min(1,Number(config.musicVolume??.42))),effectsVolume:Math.max(0,Math.min(1,Number(config.effectsVolume??.72))),voiceVolume:Math.max(0,Math.min(1,Number(config.voiceVolume??.8))),volume:Math.max(0,Math.min(1,Number(config.volume??.65)))},start:Date.now()};
 }
 const hasYear=x=>Number.isInteger(x.year)&&x.year>=1800&&x.year<=2100;
@@ -94,7 +94,7 @@ function draw(s,bank,archive=[],rng=Math.random,now=Date.now(),wheelCategory=nul
  else if(mode==='recognize')challenge={type:'recognition',label:'Reconnaissance musicale',mission:'L’animateur fait jouer un extrait, puis l’équipe donne son titre.',seconds:30};
  else if(mode==='duel')challenge={type:'duel',label:'Duel musical',mission:'Les équipes alternent : une nouvelle chanson avec le mot à chaque passage.',seconds:15};
  else if(mode==='wild'||mode==='jackpot'||mode==='tournament')challenge={...pick(CHALLENGES,rng)};
- else if(mode==='together')challenge={...pick(FUN_CHALLENGES[s.ambiance]||FUN_CHALLENGES.festif,rng)}; 
+ else if(mode==='together')challenge={type:'word',label:'Chanson collective',mission:'Tout le monde chante ensemble une chanson contenant le mot. Aucun défi, aucune équipe.',seconds:30};
  if(mode==='jackpot'&&challenge.type==='duel')challenge={...CHALLENGES[0]};
  let event=null;const elapsed=s.rounds+1-(s.lastSurprise||0);
  if(s.partySurprises!==false&&!s.finale&&['showtime','together'].includes(s.mode)&&elapsed>=2&&(elapsed>=4||rng()<.42)){
