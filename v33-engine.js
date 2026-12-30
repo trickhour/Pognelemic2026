@@ -37,7 +37,7 @@ const CHALLENGES=[
  {type:'word',label:'Autre génération',mission:'Chante une chanson contenant le mot, mais d’une autre décennie que celle affichée.',seconds:30},
  {type:'word',label:'L’imitateur',mission:'Chante une chanson contenant le mot avec une imitation d’artiste.',seconds:30},
  {type:'word',label:'Tour du monde',mission:'Chante une chanson dans une autre langue avec une traduction du mot. L’animateur valide librement.',seconds:30},
- {type:'rafale',label:'En rafale',mission:'Trouve trois chansons différentes contenant le mot.',seconds:30},
+ {type:'rafale',label:'En rafale',mission:'Trouve deux chansons différentes contenant le mot. Tu peux choisir des chansons très connues.',seconds:40},
  {type:'duel',label:'Duel des refrains',mission:'À tour de rôle, trouve une nouvelle chanson contenant le mot.',seconds:15},
  {type:'word',label:'Voix de robot',mission:'Chante une chanson contenant le mot avec une voix de robot.',seconds:30},
  {type:'word',label:'Voix d’opéra',mission:'Chante le refrain comme un chanteur ou une chanteuse d’opéra.',seconds:30},
@@ -70,6 +70,7 @@ const PARTY_MOMENTS=[
  {name:'Ralenti télé',icon:'🎬',mission:'Faites votre célébration au ralenti comme à la télévision.',moment:true},
  {name:'Tour de compliments',icon:'💖',mission:'Chaque équipe dit un compliment musical à une autre équipe.',moment:true}
 ];
+const CHALLENGE_ICONS={'Duo improvisé':'🎤','Éclair':'⚡','Sans paroles':'🎶','Autre génération':'🕰️','L’imitateur':'🎭','Tour du monde':'🌎','En rafale':'🎵','Duel des refrains':'⚔️','Voix de robot':'🤖','Voix d’opéra':'🎼','À reculons':'🔁','Le public choisit':'📣','Chanteur mystère':'❓','Sans dire le titre':'🤫','Refrain partagé':'👥','Version accélérée':'⏩','Version ralentie':'🐢','Danse obligatoire':'💃','Chef d’orchestre':'🎼','Duo entre équipes':'🤝','Bouche fermée':'🤐','Bande-annonce musicale':'🎬','Mot interdit':'🚫','Chanson surprise':'🎁','Finale éclair':'🔥','Duel express':'⚔️','Duel des voix':'🎙️','Clin d’œil québécois':'🍁','Classique immortel':'🏆','Année surprise':'📅'};
 function pick(a,rng){return a[Math.min(a.length-1,Math.floor(rng()*a.length))]}
 function shuffle(a,rng){a=a.slice();for(let i=a.length-1;i;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function create(config={}){
@@ -95,6 +96,7 @@ function draw(s,bank,archive=[],rng=Math.random,now=Date.now(),wheelCategory=nul
  else if(mode==='duel')challenge={type:'duel',label:'Duel musical',mission:'Les équipes alternent : une nouvelle chanson avec le mot à chaque passage.',seconds:15};
  else if(mode==='wild'||mode==='jackpot'||mode==='tournament')challenge={...pick(CHALLENGES,rng)};
  else if(mode==='together')challenge={type:'word',label:'Chanson collective',mission:'Tout le monde chante ensemble une chanson contenant le mot. Aucun défi, aucune équipe.',seconds:30};
+ challenge={...challenge,icon:CHALLENGE_ICONS[challenge.label]||'🎤'};
  if(mode==='jackpot'&&challenge.type==='duel')challenge={...CHALLENGES[0]};
  let event=null;const elapsed=s.rounds+1-(s.lastSurprise||0);
  if(s.partySurprises!==false&&!s.finale&&['showtime','together'].includes(s.mode)&&elapsed>=2&&(elapsed>=4||rng()<.42)){

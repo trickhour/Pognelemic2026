@@ -347,6 +347,7 @@ html body #p33App button.p33card[data-id=jackpot]:not(:disabled){
  background:linear-gradient(180deg,#3d1a1520,#42202be8 63%,#210a27f8),url('card-jackpot.jpg') center 36%/cover!important;
 }
 html body #p33App .p33cardicon{display:grid;place-items:center;margin:auto;width:54px;height:54px;border:1px solid #ffe0a0;border-radius:50%;background:#250e3cdb;box-shadow:0 0 14px #ffda8e8c;}
+html body #p33App .p33challengeBadge{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:8px;border:2px solid #ffe19a;border-radius:50%;background:radial-gradient(circle,#7d3d83,#241039 72%);box-shadow:0 0 14px #ff7ee8aa,inset 0 0 8px #ffd66a66;font-size:23px;vertical-align:middle}
 html body #p33App .p33active .p33prompt{animation:p34reveal .25s ease-out}
 @keyframes p34reveal{from{opacity:.55;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @media(max-width:650px) and (orientation:portrait){
