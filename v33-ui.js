@@ -1,8 +1,9 @@
 /* V33 interface — works in parallel with the existing classic game. */
 (function(){
 'use strict';
-// Retirer les mots courts (3 lettres ou moins) de la banque avant tout tirage.
-if(Array.isArray(window.POGNE33_DATA))window.POGNE33_DATA=window.POGNE33_DATA.filter(x=>{const w=String(x.word??'').trim();return [...w].filter(ch=>/\p{L}|\p{N}/u.test(ch)).length>3});
+// Banque de jeu : seulement les mots confirmés dans les paroles, jamais un mot
+// proposé uniquement depuis le titre, et aucun mot de trois lettres ou moins.
+if(Array.isArray(window.POGNE33_DATA))window.POGNE33_DATA=window.POGNE33_DATA.filter(x=>{const w=String(x.word??'').trim();const status=String(x.wordStatus??'');const verified=/vérifié/i.test(status)&&!/à vérifier/i.test(status);return verified&&[...w].filter(ch=>/\p{L}|\p{N}/u.test(ch)).length>3});
 const E=window.Pogne33,bank=window.POGNE33_DATA;
 if(!E||!Array.isArray(bank)||bank.length<1)return;
 const byId=new Map(bank.map(x=>[x.id,x]));
@@ -60,6 +61,8 @@ let screen='hub',pendingCard=null,toast='',hintCount=0,catSearch='',previousRoun
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 const launcher=document.createElement('button');launcher.id='p33Launch';launcher.textContent='🎤 Retour au spectacle';launcher.type='button';
 const app=document.createElement('section');app.id='p33App';app.hidden=true;app.setAttribute('aria-label','Pogne le mic V57 — 300+ répliques — Grand spectacle');
+// Autorise jusqu'à 20 équipes/joueurs dans la configuration.
+new MutationObserver(()=>{if(screen==='setup'){const more=app.querySelector('[data-action="more"]');if(more&&cfg.names.length<20)more.removeAttribute('disabled')}}).observe(app,{childList:true,subtree:true});
 document.body.append(launcher,app);
 const b=(label,action,extra='',cls='')=>`<button type="button" class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
 const safeTeamColor=x=>TEAM_COLORS.includes(x)?x:TEAM_COLORS[0];
@@ -482,7 +485,7 @@ app.addEventListener('click',e=>{
  if(a==='continue'){if(state){navigate(state.phase==='podium'?'podium':'game')}else navigate('hub');return}
  if(a==='mode'){cfg.mode=id;if(id==='together'){cfg.goal=0;cfg.finaleEnabled=false;cfg.maxRounds=Math.max(8,cfg.maxRounds)}if(id==='showtime'){cfg.goal=0;cfg.maxRounds=Math.max(cfg.maxRounds,cfg.names.length*6)}if(id==='tournament')while(cfg.names.length<4){const i=cfg.names.length;cfg.names.push('Joueur '+(i+1));cfg.avatars.push(TEAM_AVATARS[i]);cfg.colors.push(TEAM_COLORS[i])}catSearch='';store(CFG,cfg);navigate('setup');startMusic();const m=E.MODES[id];showBumper(m.icon,m.name,id==='tournament'?'TOURNOI INDIVIDUEL':'CHOISIS TES ÉQUIPES');return}
  if(a==='replay'){cfg.mode=state.mode;navigate('setup');return}
- if(a==='more'||a==='less'){if(a==='more'&&cfg.names.length<10){const i=cfg.names.length;cfg.names.push((cfg.mode==='tournament'?'Joueur ':'Équipe ')+(i+1));cfg.avatars.push(TEAM_AVATARS[i]);cfg.colors.push(TEAM_COLORS[i])}if(a==='less'&&cfg.names.length>(cfg.mode==='tournament'?4:2)){cfg.names.pop();cfg.avatars.pop();cfg.colors.pop()}store(CFG,cfg);render();return}
+ if(a==='more'||a==='less'){if(a==='more'&&cfg.names.length<20){const i=cfg.names.length;cfg.names.push((cfg.mode==='tournament'?'Joueur ':'Équipe ')+(i+1));cfg.avatars.push(TEAM_AVATARS[i%TEAM_AVATARS.length]);cfg.colors.push(TEAM_COLORS[i%TEAM_COLORS.length])}if(a==='less'&&cfg.names.length>(cfg.mode==='tournament'?4:2)){cfg.names.pop();cfg.avatars.pop();cfg.colors.pop()}store(CFG,cfg);render();return}
  if(a==='cat'){cfg.categories=cfg.categories.includes(id)?cfg.categories.filter(k=>k!==id):[...cfg.categories,id];el.setAttribute('aria-pressed',String(cfg.categories.includes(id)));$('p33CatCount').textContent=(cfg.categories.length||cats.length)+' catégorie(s)';store(CFG,cfg);return}
  if(a==='quick-length'){cfg.maxRounds=Number(id);cfg.goal=0;cfg.finaleEnabled=cfg.mode!=='together'&&Number(id)>8;store(CFG,cfg);render();return}
  if(a==='allcats'){cfg.categories=[];render();return}
