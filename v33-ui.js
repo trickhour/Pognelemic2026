@@ -3,7 +3,7 @@
 'use strict';
 // Banque de jeu : seulement les mots confirmés dans les paroles, jamais un mot
 // proposé uniquement depuis le titre, et aucun mot de trois lettres ou moins.
-if(Array.isArray(window.POGNE33_DATA))window.POGNE33_DATA=window.POGNE33_DATA.filter(x=>{const w=String(x.word??'').trim();const status=String(x.wordStatus??'');const verified=/vérifié/i.test(status)&&!/à vérifier/i.test(status);const refrain=/refrain proposé/i.test(status);const titleOnly=/mot (proposé depuis )?du titre/i.test(status);return !titleOnly&&(verified||refrain)&&[...w].filter(ch=>/\p{L}|\p{N}/u.test(ch)).length>3});
+if(Array.isArray(window.POGNE33_DATA))window.POGNE33_DATA=window.POGNE33_DATA.filter(x=>{const w=String(x.word??'').trim();return [...w].filter(ch=>/\p{L}|\p{N}/u.test(ch)).length>3});
 const E=window.Pogne33,bank=window.POGNE33_DATA;
 if(!E||!Array.isArray(bank)||bank.length<1)return;
 const byId=new Map(bank.map(x=>[x.id,x]));
@@ -42,7 +42,7 @@ let state=load(KEY,null),archive=load(HIST,[]),records=load(STATS,[]),cfg=load(C
 if(!state||state.version!==33||!Array.isArray(state.teams)||!Array.isArray(state.used)||!E.MODES[state.mode])state=null;
 if(!Array.isArray(archive))archive=[];if(!Array.isArray(records))records=[];
 cfg={...{names:['Équipe 1','Équipe 2'],avatars:['🎤','⭐'],colors:['#ff68d4','#55dcff'],mode:'classic',categories:[],language:'all',goal:20,maxRounds:20,avoidHistory:true,finaleEnabled:true,voice:true,sound:true,music:true,aiJudge:true,autoMic:true,autoValidate:false,autoShow:false,roastVoice:true,roastBrowserFallback:false,musicVolume:.42,effectsVolume:.72,voiceVolume:.8,volume:.65,tutorialSeen:false,ambiance:'festif',partyTheme:'classic',partyTitle:'',partySurprises:true},...cfg};
-if(!cfg.hostVoice52){cfg.voice=true;cfg.hostVoice52=true;store(CFG,cfg)}cfg.categories=cfg.categories.filter(k=>cats.some(c=>c[0]===k));
+if(!cfg.hostVoice52){cfg.voice=true;cfg.hostVoice52=true;store(CFG,cfg)}cfg.categories=[];store(CFG,cfg);
 const TEAM_AVATARS=['🎤','⭐','🪩','🎸','🎧','🎹','🥁','🎷','🎺','🎵','🔥','⚡'];
 // Avatars illustrés assortis au décor du studio (les emojis restent les valeurs sauvegardées).
 const TEAM_AVATAR_IMAGES=['instrument-mic.svg','instrument-ensemble.svg','instrument-drums.svg','instrument-guitars.svg','instrument-keyboard.svg','instrument-piano.svg','instrument-drums.svg','instrument-sax.svg','instrument-trumpet.svg','instrument-violin.svg','instrument-harp.svg','instrument-bass.svg'];
