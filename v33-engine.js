@@ -23,12 +23,16 @@ const FUN_CHALLENGES={
  dechaine:[{type:'word',label:'Danse du refrain',mission:'Trouve la chanson puis invente un mouvement repris par tout le monde.',seconds:30},{type:'word',label:'Imitation impossible',mission:'Chante avec une voix amusante. Le rire est encouragé.',seconds:30},{type:'hum',label:'Vedette mystère',mission:'Mime, danse ou fredonne pendant que toute la salle cherche.',seconds:30},{type:'word',label:'Chœur géant',mission:'Tout le monde peut chanter ensemble dès que la chanson est trouvée.',seconds:30}]
 };
 const CARDS={
- steal:{name:'Vol de points',icon:'💰',desc:'Prends jusqu’à 2 points à une autre équipe.'},
- shield:{name:'Bouclier',icon:'🛡️',desc:'Bloque la prochaine attaque.'},
- retry:{name:'Seconde chance',icon:'🔄',desc:'Remplace le défi actuel sans perdre ton tour.'},
- gold:{name:'Micro d’or',icon:'🎤',desc:'Double le prochain gain du défi.'},
- sabotage:{name:'Sabotage',icon:'💣',desc:'Retire 10 secondes au prochain défi adverse (minimum 10 s).'},
- jackpot:{name:'Jackpot',icon:'🏆',desc:'Gagne 5 points supplémentaires au prochain défi réussi.'}
+ steal:{name:'Vol de points',icon:'💰',image:'card-icons/vol-points.svg',desc:'Prends jusqu’à 2 points à une autre équipe.'},
+ shield:{name:'Bouclier',icon:'🛡️',image:'card-icons/bouclier.svg',desc:'Bloque la prochaine attaque.'},
+ retry:{name:'Seconde chance',icon:'🔄',image:'card-icons/seconde-chance.svg',desc:'Remplace le défi actuel sans perdre ton tour.'},
+ gold:{name:'Micro d’or',icon:'🎤',image:'card-icons/micro-or.svg',desc:'Double le prochain gain du défi.'},
+ sabotage:{name:'Sabotage',icon:'💣',image:'card-icons/sabotage.svg',desc:'Retire 10 secondes au prochain défi adverse (minimum 10 s).'},
+ jackpot:{name:'Jackpot',icon:'🏆',image:'card-icons/jackpot.svg',desc:'Gagne 5 points supplémentaires au prochain défi réussi.'},
+ bonus:{name:'Point bonus',icon:'➕',image:'card-icons/bonus.svg',desc:'Ajoute immédiatement 1 point à ton équipe.'},
+ time:{name:'Temps bonus',icon:'⏱️',image:'card-icons/temps.svg',desc:'Ajoute 15 secondes au défi en cours.'},
+ swap:{name:'Échange de points',icon:'🔄',image:'card-icons/echange.svg',desc:'Échange ton pointage avec une autre équipe.'},
+ freeze:{name:'Gel musical',icon:'❄️',image:'card-icons/gel.svg',desc:'L’équipe ciblée perd 20 secondes à son prochain défi.'}
 };
 const CHALLENGES=[
  {type:'word',label:'Duo improvisé',mission:'Chantez ensemble un passage contenant le mot.',seconds:30},
@@ -163,12 +167,12 @@ function answer(s,value,bank,rng=Math.random){
 }
 function power(s,card,index,target,bank,archive=[],rng=Math.random,now=Date.now()){
  if(!['ready','active','review'].includes(s.phase)||!['wild','showtime'].includes(s.mode)||s.finale)return {ok:false,error:'Pouvoir indisponible.'};const current=s.phase==='active'?s.round.actor:s.active;if(index!==current)return {ok:false,error:'Ce n’est pas ton tour.'};
- const t=s.teams[index],slot=t.cards.indexOf(card);if(slot<0)return {ok:false,error:'Carte non disponible.'};const victim=s.teams[target];if(['steal','sabotage'].includes(card)&&(!victim||target===index))return {ok:false,error:'Choisis une équipe adverse.'};
+ const t=s.teams[index],slot=t.cards.indexOf(card);if(slot<0)return {ok:false,error:'Carte non disponible.'};const victim=s.teams[target];if(['steal','sabotage','swap','freeze'].includes(card)&&(!victim||target===index))return {ok:false,error:'Choisis une équipe adverse.'};
  if(card==='retry'&&(s.phase!=='active'||s.round.reply||s.round.type==='duel'||!candidateRows(s,bank,archive).length))return {ok:false,error:'Seconde chance indisponible pour ce défi.'};
  if(card==='shield'&&t.shield)return {ok:false,error:'Bouclier déjà actif.'};if(card==='gold'&&t.gold||card==='jackpot'&&t.jackpot)return {ok:false,error:'Pouvoir déjà actif.'};
  t.cards.splice(slot,1);let message=CARDS[card].name;
  if(['steal','sabotage'].includes(card)){if(victim.shield){victim.shield=0;message=victim.name+' a bloqué l’attaque!'}else if(card==='steal'){const n=Math.min(2,victim.score);victim.score-=n;t.score+=n;message=n+' point(s) volé(s) à '+victim.name}else{victim.sabotage=10;message=victim.name+' perdra 10 secondes au prochain défi.'}}
- else if(card==='shield')t.shield=1;else if(card==='gold')t.gold=1;else if(card==='jackpot')t.jackpot=1;else if(card==='retry'){s.phase='ready';s.round=null;const next=draw(s,bank,archive,rng,now);if(!next.ok)return next;message='Nouveau défi!'}
+ else if(card==='shield')t.shield=1;else if(card==='gold')t.gold=1;else if(card==='jackpot')t.jackpot=1;else if(card==='bonus'){t.score+=1;message='+1 point ajouté à '+t.name+'!'}else if(card==='time'){if(s.round){s.round.seconds+=15;s.round.remaining+=15;if(s.round.deadline)s.round.deadline+=15000}message='+15 secondes!'}else if(card==='swap'){const n=t.score;t.score=victim.score;victim.score=n;message='Les pointages ont été échangés!'}else if(card==='freeze'){victim.sabotage=20;message=victim.name+' perdra 20 secondes au prochain défi.'}else if(card==='retry'){s.phase='ready';s.round=null;const next=draw(s,bank,archive,rng,now);if(!next.ok)return next;message='Nouveau défi!'}
  return {ok:true,message};
 }
 function remaining(s,now=Date.now()){const r=s.round;if(!r)return 0;return r.paused||r.deadline===null?r.remaining:Math.max(0,Math.ceil((r.deadline-now)/1000))}

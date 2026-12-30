@@ -348,6 +348,7 @@ html body #p33App button.p33card[data-id=jackpot]:not(:disabled){
 }
 html body #p33App .p33cardicon{display:grid;place-items:center;margin:auto;width:54px;height:54px;border:1px solid #ffe0a0;border-radius:50%;background:#250e3cdb;box-shadow:0 0 14px #ffda8e8c;}
 html body #p33App button.p33card .p33cardicon{position:relative;z-index:5!important;display:grid!important;place-items:center!important;width:58px!important;height:58px!important;min-height:58px!important;border:2px solid #ffe19a!important;border-radius:50%!important;background:radial-gradient(circle,#6d2f78 0%,#241039 72%)!important;color:#fff3b0!important;font-size:32px!important;line-height:1!important;text-shadow:0 0 12px #fff!important;opacity:1!important}
+html body #p33App button.p33card .p33cardicon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:50%!important;opacity:1!important}
 html body #p33App .p33challengeBadge{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:8px;border:2px solid #ffe19a;border-radius:50%;background:radial-gradient(circle,#7d3d83,#241039 72%);box-shadow:0 0 14px #ff7ee8aa,inset 0 0 8px #ffd66a66;font-size:23px;vertical-align:middle}
 /* La banque est maintenant globale : la sélection de catégories reste cachée. */
 html body #p33App .p33panel:has(#p33CatSearch) label:has(#p33CatSearch),
