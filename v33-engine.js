@@ -30,7 +30,7 @@ const CARDS={
  sabotage:{name:'Sabotage',icon:'💣',image:'card-icons/sabotage.svg',desc:'Retire 10 secondes au prochain défi adverse (minimum 10 s).'},
  jackpot:{name:'Jackpot',icon:'🏆',image:'card-icons/jackpot.svg',desc:'Gagne 5 points supplémentaires au prochain défi réussi.'},
  bonus:{name:'Point bonus',icon:'➕',image:'card-icons/bonus.svg',desc:'Ajoute immédiatement 1 point à ton équipe.'},
- time:{name:'Temps bonus',icon:'⏱️',image:'card-icons/temps.svg',desc:'Ajoute 15 secondes au défi en cours.'},
+ time:{name:'Temps bonus',icon:'⏱️',image:'card-icons/temps.svg',desc:'Ajoute 15 secondes au défi en cours ou au prochain défi.'},
  swap:{name:'Échange de points',icon:'🔄',image:'card-icons/echange.svg',desc:'Échange ton pointage avec une autre équipe.'},
  freeze:{name:'Gel musical',icon:'❄️',image:'card-icons/gel.svg',desc:'L’équipe ciblée perd 20 secondes à son prochain défi.'}
 };
@@ -125,7 +125,7 @@ function draw(s,bank,archive=[],rng=Math.random,now=Date.now(),wheelCategory=nul
  let songs=[pick(wheelPool,rng)];
  if(challenge.type==='order'){const other=shuffle(available.filter(x=>hasYear(x)&&songKey(x)!==songKey(songs[0])&&x.year!==songs[0].year),rng);for(const x of other){if(songs.length===3)break;if(!songs.some(y=>songKey(y)===songKey(x)||y.year===x.year||norm(y.word)===norm(x.word)))songs.push(x)}if(songs.length!==3){songs=songs.slice(0,1);challenge={type:'decade',label:'Quelle décennie?',mission:'Devine la décennie de sortie.',seconds:30}}}
  for(const x of songs)reserve(s,x);
- const team=s.teams[s.active];let seconds=Math.max(10,challenge.seconds-team.sabotage)+(event?.gift==='time'?15:0);team.sabotage=0;
+ const team=s.teams[s.active],pendingTime=team.timeBonus||0;team.timeBonus=0;let seconds=Math.max(10,challenge.seconds-team.sabotage)+pendingTime+(event?.gift==='time'?15:0);team.sabotage=0;
  s.round={...challenge,items:songs.map(x=>x.id),order:shuffle(songs.map(x=>x.id),rng),actor:s.active,starter:s.active,opponent:(s.active+1)%s.teams.length,submissions:[],seconds,remaining:seconds,deadline:challenge.type==='recognition'?null:now+seconds*1000,paused:challenge.type==='recognition',reply:false,replyOffered:false,referenceShown:false,result:null};
  if(challenge.label==='Autre génération')s.round.referenceDecade=Math.floor(songs[0].year/10)*10;
  if(challenge.label==='Tour du monde')s.round.referenceLanguage=songs[0].hintLanguage;
@@ -172,7 +172,7 @@ function power(s,card,index,target,bank,archive=[],rng=Math.random,now=Date.now(
  if(card==='shield'&&t.shield)return {ok:false,error:'Bouclier déjà actif.'};if(card==='gold'&&t.gold||card==='jackpot'&&t.jackpot)return {ok:false,error:'Pouvoir déjà actif.'};
  t.cards.splice(slot,1);let message=CARDS[card].name;
  if(['steal','sabotage'].includes(card)){if(victim.shield){victim.shield=0;message=victim.name+' a bloqué l’attaque!'}else if(card==='steal'){const n=Math.min(2,victim.score);victim.score-=n;t.score+=n;message=n+' point(s) volé(s) à '+victim.name}else{victim.sabotage=10;message=victim.name+' perdra 10 secondes au prochain défi.'}}
- else if(card==='shield')t.shield=1;else if(card==='gold')t.gold=1;else if(card==='jackpot')t.jackpot=1;else if(card==='bonus'){t.score+=1;message='+1 point ajouté à '+t.name+'!'}else if(card==='time'){if(s.round){s.round.seconds+=15;s.round.remaining+=15;if(s.round.deadline)s.round.deadline+=15000}message='+15 secondes!'}else if(card==='swap'){const n=t.score;t.score=victim.score;victim.score=n;message='Les pointages ont été échangés!'}else if(card==='freeze'){victim.sabotage=20;message=victim.name+' perdra 20 secondes au prochain défi.'}else if(card==='retry'){s.phase='ready';s.round=null;const next=draw(s,bank,archive,rng,now);if(!next.ok)return next;message='Nouveau défi!'}
+ else if(card==='shield')t.shield=1;else if(card==='gold')t.gold=1;else if(card==='jackpot')t.jackpot=1;else if(card==='bonus'){t.score+=1;message='+1 point ajouté à '+t.name+'!'}else if(card==='time'){if(s.round&&s.phase==='active'){s.round.seconds+=15;s.round.remaining+=15;if(s.round.deadline)s.round.deadline+=15000}else t.timeBonus=(t.timeBonus||0)+15;message='+15 secondes!'}else if(card==='swap'){const n=t.score;t.score=victim.score;victim.score=n;message='Les pointages ont été échangés!'}else if(card==='freeze'){victim.sabotage=20;message=victim.name+' perdra 20 secondes au prochain défi.'}else if(card==='retry'){s.phase='ready';s.round=null;const next=draw(s,bank,archive,rng,now);if(!next.ok)return next;message='Nouveau défi!'}
  return {ok:true,message};
 }
 function remaining(s,now=Date.now()){const r=s.round;if(!r)return 0;return r.paused||r.deadline===null?r.remaining:Math.max(0,Math.ceil((r.deadline-now)/1000))}
