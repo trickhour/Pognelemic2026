@@ -1,6 +1,7 @@
 /* V33 interface — works in parallel with the existing classic game. */
 (function(){
 'use strict';
+if(!document.querySelector('link[rel="manifest"]')){const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='manifest.json?v=1';document.head.append(manifest)}
 // Banque de jeu : seulement les mots confirmés dans les paroles, jamais un mot
 // proposé uniquement depuis le titre, et aucun mot de trois lettres ou moins.
 if(Array.isArray(window.POGNE33_DATA))window.POGNE33_DATA=window.POGNE33_DATA.filter(x=>{const w=String(x.word??'').trim();return [...w].filter(ch=>/\p{L}|\p{N}/u.test(ch)).length>3});
